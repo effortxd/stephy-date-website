@@ -87,10 +87,11 @@
       no.style.left=Math.random()*maxX+'px';no.style.top=Math.random()*maxY+'px';escapeText.textContent=quips[dodges-1];
       if(dodges===4){setTimeout(()=>{no.classList.remove('dodging');no.style='';no.textContent='Suggest another day';},500)}
     }
-    no.addEventListener('pointerenter',dodge);no.addEventListener('click',e=>{if(dodges<4){dodge(e);return}escapeText.textContent='Fair. Pick “Surprise me” above, or tell Jesmon what works better 🙂';no.textContent='No pressure';no.disabled=true});
+    no.addEventListener('pointerenter',dodge);no.addEventListener('click',e=>{if(dodges<4){dodge(e);return}escapeText.textContent='Fair. Pick “Surprise me” above, or tell Jesmon what works better 🙂';no.textContent='No pressure';no.disabled=true;tell('no')});
     function choice(name){return document.querySelector(`input[name="${name}"]:checked`).value}
+    function tell(event){try{fetch('https://stephy-date-answer.vercel.app/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,day:choice('day'),food:choice('food')}),keepalive:true}).catch(()=>{})}catch(e){}}
     function celebrate(){for(let i=0;i<45;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff4f87','#ffd447','#7161ef','#4aae87'][i%4];c.style.animationDelay=Math.random()*.7+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
-    yes.addEventListener('click',()=>{summary.innerHTML=`<strong>Day:</strong> ${choice('day')}<br><strong>Plan:</strong> BattleKart → BookXcess + Stellar Coffee → Xi Ju Hotpot<br><strong>Coriander setting:</strong> ${choice('food')}<br><strong>Status:</strong> Stephy said yes ✨`;modal.classList.add('show');celebrate()});
+    yes.addEventListener('click',()=>{tell('yes');summary.innerHTML=`<strong>Day:</strong> ${choice('day')}<br><strong>Plan:</strong> BattleKart → BookXcess + Stellar Coffee → Xi Ju Hotpot<br><strong>Coriander setting:</strong> ${choice('food')}<br><strong>Status:</strong> Stephy said yes ✨`;modal.classList.add('show');celebrate()});
     document.querySelector('#close').onclick=()=>modal.classList.remove('show');
     document.querySelector('#share').onclick=async()=>{const text=`I’m in 😌\nDay: ${choice('day')}\nCoriander setting: ${choice('food')}\nBattleKart → BookXcess + Stellar Coffee → Xi Ju Hotpot`;if(navigator.share){await navigator.share({title:'KL Adventure Pass',text})}else{await navigator.clipboard.writeText(text);document.querySelector('#share').textContent='Copied — send it to Jesmon!'}};
     modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
