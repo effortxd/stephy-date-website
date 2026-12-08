@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ff4f87">
+  <title>Stephy's KL Adventure Pass</title>
+  <meta name="description" content="One race, one bookish coffee stop, and one very good dinner.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+    :root{--ink:#171421;--muted:#6f6877;--pink:#ff4f87;--yellow:#ffd447;--cream:#fff9ef;--card:#fff;--purple:#7161ef;--green:#4aae87}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#ff9dbb 1px,transparent 1px);background-size:22px 22px;z-index:-2}
+    .blob{position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.45}.b1{width:300px;height:300px;background:#ffd1df;top:-120px;right:-80px}.b2{width:250px;height:250px;background:#d9d2ff;bottom:-100px;left:-80px}
+    main{width:min(760px,calc(100% - 32px));margin:auto;padding:28px 0 72px}
+    .ticket{background:rgba(255,255,255,.88);border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:2px dashed var(--ink);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .live{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px #d9f4e9}
+    .hero{padding:44px 28px 32px;text-align:center;position:relative}.eyebrow{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:7px 13px;border-radius:999px;font-weight:700;transform:rotate(-2deg)}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(3rem,12vw,5.8rem);line-height:.86;margin:24px 0 18px;letter-spacing:-.04em}h1 em{color:var(--pink);font-weight:700}
+    .lead{font-size:1.1rem;line-height:1.55;color:var(--muted);max-width:540px;margin:0 auto}.tiny{margin-top:14px;font-size:.82rem;color:var(--muted)}
+    .route{padding:26px 22px;border-top:2px solid var(--ink);display:grid;gap:14px}.stop{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:16px;border:2px solid var(--ink);border-radius:20px;background:white;transition:.2s}.stop:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+    .icon{width:58px;height:58px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:16px;font-size:1.75rem;background:#ffe8ef}.stop:nth-child(2) .icon{background:#e7e3ff}.stop:nth-child(3) .icon{background:#fff0b5}
+    .time{font-size:.78rem;font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:.08em}.stop h2{font-size:1.05rem;margin:3px 0}.stop p{font-size:.86rem;color:var(--muted);margin:0}.badge{font-weight:700;font-size:.75rem;border:1.5px solid var(--ink);border-radius:999px;padding:5px 8px;white-space:nowrap}
+    .form{padding:32px 22px;border-top:2px dashed var(--ink)}.form h2{font-family:"Playfair Display",serif;font-size:2rem;margin:0 0 8px}.form>p{color:var(--muted);margin:0 0 22px}
+    label{font-size:.85rem;font-weight:700;display:block;margin:18px 0 8px}.chips{display:flex;flex-wrap:wrap;gap:9px}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:block;padding:10px 14px;border:2px solid var(--ink);border-radius:13px;background:white;cursor:pointer;font-weight:600;transition:.15s}.chip input:checked+span{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+    .question{text-align:center;padding-top:30px}.question h3{font-family:"Playfair Display",serif;font-size:2.5rem;margin:0 0 8px}.question p{color:var(--muted)}.actions{height:92px;position:relative;display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}
+    button{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:14px;padding:13px 22px;cursor:pointer;transition:.16s;min-height:50px}button:focus-visible{outline:4px solid #a8d8ff;outline-offset:3px}.yes{background:var(--pink);color:white;box-shadow:4px 4px 0 var(--ink);font-size:1.05rem}.yes:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.no{background:white;z-index:3}.no.dodging{position:absolute}.escape{font-size:.78rem;color:var(--muted);min-height:20px}
+    .modal{position:fixed;inset:0;background:rgba(23,20,33,.75);display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.modal-card{width:min(520px,100%);background:var(--cream);border:2px solid var(--ink);border-radius:28px;padding:30px;text-align:center;box-shadow:10px 10px 0 #000;animation:pop .35s ease}@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+    .modal h2{font-family:"Playfair Display",serif;font-size:2.6rem;margin:8px 0}.summary{background:white;border:2px dashed var(--ink);border-radius:18px;padding:16px;text-align:left;line-height:1.7;margin:18px 0}.share{background:var(--yellow);box-shadow:4px 4px 0 var(--ink);width:100%}.close{margin-top:12px;background:transparent;border:0;text-decoration:underline;color:var(--muted)}
+    .confetti{position:fixed;top:-20px;width:10px;height:18px;z-index:30;animation:fall 2.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+    footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:28px}
+    @media(max-width:560px){main{width:min(100% - 20px,760px);padding-top:12px}.ticket{border-radius:22px;box-shadow:5px 5px 0 var(--ink)}.topbar{padding:14px 16px}.hero{padding:34px 18px 26px}.route,.form{padding-left:14px;padding-right:14px}.stop{grid-template-columns:52px 1fr;padding:13px;gap:11px}.icon{width:48px;height:48px;font-size:1.4rem}.badge{display:none}.question h3{font-size:2rem}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.no.dodging{position:static}}
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <main>
+    <section class="ticket" aria-labelledby="title">
+      <div class="topbar"><span>KL Adventure Pass</span><span class="live"><i class="dot"></i> Invitation open</span></div>
+      <div class="hero">
+        <span class="eyebrow">For Stephy, obviously ✨</span>
+        <h1>One pretty<br><em>good plan.</em></h1>
+        <p class="lead">A little competition, a bookish coffee break, and charcoal hotpot with an irresponsible amount of coriander.</p>
+        <p class="tiny">No awkward two-hour interview across a tiny café table. Promise.</p>
+      </div>
+      <div class="route" aria-label="Date itinerary">
+        <article class="stop"><div class="icon">🏎️</div><div><span class="time">5:15 PM check-in · Chan Sow Lin</span><h2>BattleKart at Longhaus KL</h2><p>Race at 5:30, finish around 6:15, then one short Grab into Chinatown.</p></div><span class="badge">Winner brags</span></article>
+        <article class="stop"><div class="icon">📚</div><div><span class="time">6:45 PM · REXKL</span><h2>BookXcess + Stellar Coffee</h2><p>Park once, get coffee, explore the book maze, then continue on foot.</p></div><span class="badge">Coffee reset</span></article>
+        <article class="stop"><div class="icon">🍲</div><div><span class="time">8:15 PM · Petaling Street</span><h2>Xi Ju Charcoal Hotpot</h2><p>A short Chinatown walk away. Fresh broth, shared pot and coriander with no adult supervision.</p></div><span class="badge">Main event</span></article>
+      </div>
+      <div class="form">
+        <h2>Personalise your pass</h2><p>A highly sophisticated booking system built specifically for two people.</p>
+        <label>Which day feels better?</label>
+        <div class="chips" id="days">
+          <label class="chip"><input type="radio" name="day" value="Friday evening" checked><span>Friday evening</span></label>
+          <label class="chip"><input type="radio" name="day" value="Saturday evening"><span>Saturday evening</span></label>
+          <label class="chip"><input type="radio" name="day" value="Surprise me"><span>Surprise me</span></label>
+        </div>
+        <label>Dinner mood?</label>
+        <div class="chips" id="food">
+          <label class="chip"><input type="radio" name="food" value="Maximum coriander" checked><span>Maximum coriander 🌿</span></label>
+          <label class="chip"><input type="radio" name="food" value="Normal human amount"><span>Normal amount 😌</span></label>
+          <label class="chip"><input type="radio" name="food" value="Dealer's choice"><span>Dealer's choice 🎲</span></label>
+        </div>
+        <div class="question">
+          <h3>So, shall we?</h3><p>Choose wisely. There may be dessert involved.</p>
+          <div class="actions" id="arena"><button class="yes" id="yes">Book this date</button><button class="no" id="no">No thanks</button></div>
+          <div class="escape" id="escape" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <footer>Made with suspiciously serious planning for a not-too-serious evening.</footer>
+  </main>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="confirmed">
+    <div class="modal-card"><div style="font-size:2.5rem">🎟️</div><h2 id="confirmed">Adventure booked!</h2><p>Excellent choice. Your unofficial pass is ready.</p><div class="summary" id="summary"></div><button class="share" id="share">Send my answer</button><button class="close" id="close">Close</button></div>
+  </div>
+  <script>
+    const no=document.querySelector('#no'), yes=document.querySelector('#yes'), arena=document.querySelector('#arena'), escapeText=document.querySelector('#escape');
+    const modal=document.querySelector('#modal'), summary=document.querySelector('#summary'); let dodges=0;
+    const quips=['Almost caught it 👀','Fast reflexes. Wrong button though 😂','Okay, one more chance…','Fine, fine — honest options now 😌'];
+    function dodge(e){
+      if(dodges>=4||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      e.preventDefault(); dodges++; no.classList.add('dodging');
+      const maxX=Math.max(0,arena.clientWidth-no.offsetWidth),maxY=Math.max(0,arena.clientHeight-no.offsetHeight);
+      no.style.left=Math.random()*maxX+'px';no.style.top=Math.random()*maxY+'px';escapeText.textContent=quips[dodges-1];
+      if(dodges===4){setTimeout(()=>{no.classList.remove('dodging');no.style='';no.textContent='Suggest another day';},500)}
+    }
+    no.addEventListener('pointerenter',dodge);no.addEventListener('click',e=>{if(dodges<4){dodge(e);return}escapeText.textContent='Fair. Pick “Surprise me” above, or tell Jesmon what works better 🙂';no.textContent='No pressure';no.disabled=true});
+    function choice(name){return document.querySelector(`input[name="${name}"]:checked`).value}
+    function celebrate(){for(let i=0;i<45;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff4f87','#ffd447','#7161ef','#4aae87'][i%4];c.style.animationDelay=Math.random()*.7+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+    yes.addEventListener('click',()=>{summary.innerHTML=`<strong>Day:</strong> ${choice('day')}<br><strong>Plan:</strong> BattleKart → BookXcess + Stellar Coffee → Xi Ju Hotpot<br><strong>Coriander setting:</strong> ${choice('food')}<br><strong>Status:</strong> Stephy said yes ✨`;modal.classList.add('show');celebrate()});
+    document.querySelector('#close').onclick=()=>modal.classList.remove('show');
+    document.querySelector('#share').onclick=async()=>{const text=`I’m in 😌\nDay: ${choice('day')}\nCoriander setting: ${choice('food')}\nBattleKart → BookXcess + Stellar Coffee → Xi Ju Hotpot`;if(navigator.share){await navigator.share({title:'KL Adventure Pass',text})}else{await navigator.clipboard.writeText(text);document.querySelector('#share').textContent='Copied — send it to Jesmon!'}};
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+  </script>
+</body>
+</html>
